@@ -4,10 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-Pre-implementation. The repo currently contains only `LICENSE` and `spec.md` — no code has been written yet. `spec.md` is the source of truth for what's being built:
+Pre-implementation. The repo currently contains only `LICENSE`, `spec.md`, and `task.md` — no code has been written yet. `spec.md` is the source of truth for what's being built:
 
 - Section 1 is the platform roadmap (9 sub-projects — orchestration engine, dashboard, notifications, etc.), most not yet started.
 - Section 2 is the fully-specced v1 build target: **CLI + Remote Terminal**, a browser-based terminal (React/Vite frontend, FastAPI backend) that spawns and manages `claude` CLI sessions in server-side PTYs.
+
+`task.md` tracks the same 9 sub-projects as phases, with per-item scope and "done when" criteria. Phase 1 is broken down in full; phases 2–9 are one-liners until they're brainstormed.
 
 Read `spec.md` section 2 before writing any code — it defines the exact architecture, env-var contract, auth flow, and session lifecycle rules (reload reattaches, explicit tab-close kills). Don't re-derive these from scratch or improvise around them.
 
@@ -39,3 +41,11 @@ This project uses the `/hallmark` skill for any frontend UI work (new pages, com
 ## Spec and planning workflow
 
 New sub-projects (see the roadmap in `spec.md` section 1) go through `superpowers:brainstorming` before implementation — classify scope, question, design, get approval — same as how `spec.md` itself was produced. Don't skip straight to code for anything beyond a trivial, already-scoped fix.
+
+**Starting a new phase.** Phases 2–9 in `task.md` are deliberately unspecced. Before starting one:
+
+1. Run `superpowers:brainstorming` **with the user** — don't design the phase alone or infer its scope from the roadmap one-liner.
+2. Write the approved result back into that phase's section in `task.md` — overview, work items with scope and "done when" criteria, and what's out of scope — matching how Phase 1 is laid out.
+3. Only then write code.
+
+Keep `task.md` current as work lands: update status marks, and correct the file rather than the spec when they drift (`spec.md` wins).
