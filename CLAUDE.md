@@ -1,0 +1,41 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project state
+
+Pre-implementation. The repo currently contains only `LICENSE` and `spec.md` — no code has been written yet. `spec.md` is the source of truth for what's being built:
+
+- Section 1 is the platform roadmap (9 sub-projects — orchestration engine, dashboard, notifications, etc.), most not yet started.
+- Section 2 is the fully-specced v1 build target: **CLI + Remote Terminal**, a browser-based terminal (React/Vite frontend, FastAPI backend) that spawns and manages `claude` CLI sessions in server-side PTYs.
+
+Read `spec.md` section 2 before writing any code — it defines the exact architecture, env-var contract, auth flow, and session lifecycle rules (reload reattaches, explicit tab-close kills). Don't re-derive these from scratch or improvise around them.
+
+## Commands (anticipated, per spec.md)
+
+Once the frontend/backend scaffolding exists:
+
+- Frontend: `npm run dev` (Vite dev server)
+- Backend: `python3 -m uvicorn main:app --reload`
+
+Update this section with real lint/test/build commands as soon as they exist — don't leave it stale once the scaffolding lands.
+
+## Working guidelines
+
+These apply to all work in this repo, not just the current sub-project.
+
+**Think before coding.** Don't assume — state assumptions explicitly, and ask if uncertain. If multiple interpretations of a request exist, surface them rather than picking one silently. If a simpler approach exists, say so and push back when warranted.
+
+**Simplicity first.** Write the minimum code that solves the problem — nothing speculative. No abstractions for single-use code, no unrequested flexibility/configurability, no error handling for scenarios that can't happen. If a change could be a third of its size, rewrite it smaller.
+
+**Surgical changes.** Touch only what the task requires. Don't refactor or reformat adjacent code, even code you'd personally do differently. Match existing style. If your own change orphans an import or variable, remove it; don't remove pre-existing dead code unless asked — mention it instead. Every changed line should trace back to the request that prompted it.
+
+**Goal-driven execution.** Turn vague tasks into verifiable goals before starting ("fix the bug" → "write a failing test that reproduces it, then make it pass"). For multi-step work, state a brief plan with a verification step per item, then execute against it.
+
+## Frontend work
+
+This project uses the `/hallmark` skill for any frontend UI work (new pages, components, redesigns) — it's the anti-AI-slop design skill and should be invoked before building UI, not treated as optional polish afterward.
+
+## Spec and planning workflow
+
+New sub-projects (see the roadmap in `spec.md` section 1) go through `superpowers:brainstorming` before implementation — classify scope, question, design, get approval — same as how `spec.md` itself was produced. Don't skip straight to code for anything beyond a trivial, already-scoped fix.
