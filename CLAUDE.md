@@ -13,14 +13,14 @@ Pre-implementation. The repo currently contains only `LICENSE`, `spec.md`, and `
 
 Read `spec.md` section 2 before writing any code — it defines the exact architecture, env-var contract, auth flow, and session lifecycle rules (reload reattaches, explicit tab-close kills). Don't re-derive these from scratch or improvise around them.
 
-## Commands (anticipated, per spec.md)
+## Commands
 
-Once the frontend/backend scaffolding exists:
+Both scaffolds exist now (`frontend/`, `backend/`).
 
-- Frontend: `npm run dev` (Vite dev server)
-- Backend: `python3 -m uvicorn main:app --reload`
-
-Update this section with real lint/test/build commands as soon as they exist — don't leave it stale once the scaffolding lands.
+- Frontend dev server: `cd frontend && npm run dev` — `http://localhost:5173` (port is load-bearing: the backend's session cookie is `SameSite=Lax`, so the frontend must talk to the backend via `http://localhost:8000`, not `127.0.0.1:8000` — see `frontend/src/lib/api.ts`)
+- Frontend type-check + build: `cd frontend && npm run build`
+- Backend dev server: `cd backend && source .venv/bin/activate && python3 -m uvicorn main:app --reload` — `http://127.0.0.1:8000` (also reachable at `http://localhost:8000`)
+- No test suite yet for either side; `spec.md` §2.9 covers this as a manual six-check walkthrough, not unit-testable business logic.
 
 ## Working guidelines
 
@@ -37,6 +37,8 @@ These apply to all work in this repo, not just the current sub-project.
 ## Frontend work
 
 This project uses the `/hallmark` skill for any frontend UI work (new pages, components, redesigns) — it's the anti-AI-slop design skill and should be invoked before building UI, not treated as optional polish afterward.
+
+`backend/API.md` is the wire contract for the backend built in Phase 1 (1.1–1.4, 1.6) — endpoint request/response shapes, the auth/ticket flow, and the WebSocket protocol (binary frames server→client, JSON `input`/`resize` frames client→server). Read it before wiring up any frontend API calls; don't re-derive the contract from `spec.md` or the backend source.
 
 ## Spec and planning workflow
 
